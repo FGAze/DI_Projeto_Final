@@ -18,4 +18,6 @@ Com isso dito, eu tinha visto muita coisa antes com os exercícios de bootstrap 
 
 Espero conseguir transformar isso num site de verdade, imagino que vai ser bem útil.
 
+# VERSÃO 3
+ Tela de Cadastro adicionada, mudança do sistema de cores, mapa provisório
 
