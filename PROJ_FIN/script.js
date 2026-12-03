@@ -152,3 +152,136 @@ nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
       'Formulário validado! A autenticação real será implementada em uma versão futura.';
   });
 })();
+(() => {
+  // A seleção do gênero muda a cor secundária do site inteiro.
+  const genreButtons = document.querySelectorAll('.filter-button[data-filter]');
+  const genreClasses = ['stx-genre-rock', 'stx-genre-mpb', 'stx-genre-jazz'];
+
+  function applyGenreColor(genre) {
+    document.body.classList.remove(...genreClasses);
+    if (genre === 'Rock/Metal') document.body.classList.add('stx-genre-rock');
+    else if (genre === 'MPB') document.body.classList.add('stx-genre-mpb');
+    else if (genre === 'Jazz') document.body.classList.add('stx-genre-jazz');
+    try {
+      localStorage.setItem('stx-selected-genre', genre);
+    } catch (error) {
+      // O site continua funcionando mesmo se o navegador bloquear o armazenamento.
+    }
+  }
+
+  genreButtons.forEach(button => {
+    button.addEventListener('click', () => applyGenreColor(button.dataset.filter));
+  });
+
+  // Restaura a última cor escolhida. Se não houver preferência, usa a cor padrão.
+  try {
+    const savedGenre = localStorage.getItem('stx-selected-genre');
+    if (savedGenre) applyGenreColor(savedGenre);
+  } catch (error) {
+    applyGenreColor('Todos');
+  }
+
+  // Marcadores do mapa provisório.
+  const markers = document.querySelectorAll('.stx-map-marker');
+  const placeName = document.querySelector('#stx-map-place');
+  const placeDetail = document.querySelector('#stx-map-detail');
+
+  markers.forEach(marker => {
+    marker.addEventListener('click', () => {
+      markers.forEach(item => item.classList.toggle('is-active', item === marker));
+      if (placeName) placeName.textContent = marker.dataset.place;
+      if (placeDetail) placeDetail.textContent = marker.dataset.detail;
+    });
+  });
+})();
+(() => {
+  const loginScreen = document.querySelector('#stx-login-screen');
+  const signupScreen = document.querySelector('#stx-signup-screen');
+  const openSignup = document.querySelector('#stx-open-signup');
+  const closeSignup = document.querySelector('#stx-close-signup');
+  const backToLogin = document.querySelector('#stx-back-to-login');
+  const signupForm = document.querySelector('#stx-signup-form');
+  const signupFeedback = document.querySelector('#stx-signup-feedback');
+  const openLogin = document.querySelector('#stx-open-login');
+
+  function showSignup(show) {
+    if (!signupScreen) return;
+    signupScreen.hidden = !show;
+    signupScreen.setAttribute('aria-hidden', String(!show));
+
+    if (show && loginScreen) {
+      loginScreen.hidden = true;
+      loginScreen.setAttribute('aria-hidden', 'true');
+    }
+
+    document.body.style.overflow = show || (loginScreen && !loginScreen.hidden)
+      ? 'hidden' : '';
+
+    if (show) document.querySelector('#stx-signup-name')?.focus();
+  }
+
+  function returnToLogin() {
+    if (signupScreen) {
+      signupScreen.hidden = true;
+      signupScreen.setAttribute('aria-hidden', 'true');
+    }
+    if (loginScreen) {
+      loginScreen.hidden = false;
+      loginScreen.setAttribute('aria-hidden', 'false');
+    }
+    document.body.style.overflow = 'hidden';
+    document.querySelector('#stx-email')?.focus();
+  }
+
+  openSignup?.addEventListener('click', event => {
+    event.preventDefault();
+    showSignup(true);
+  });
+
+  closeSignup?.addEventListener('click', () => {
+    showSignup(false);
+    document.body.style.overflow = '';
+    openLogin?.focus();
+  });
+
+  signupScreen?.addEventListener('click', event => {
+    if (event.target === signupScreen) {
+      showSignup(false);
+      document.body.style.overflow = '';
+      openLogin?.focus();
+    }
+  });
+
+  backToLogin?.addEventListener('click', event => {
+    event.preventDefault();
+    returnToLogin();
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && signupScreen && !signupScreen.hidden) {
+      showSignup(false);
+      document.body.style.overflow = '';
+      openLogin?.focus();
+    }
+  });
+
+  signupForm?.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!signupForm.reportValidity()) return;
+
+    const password = document.querySelector('#stx-signup-password');
+    const confirmation = document.querySelector('#stx-signup-confirm');
+
+    if (password.value !== confirmation.value) {
+      confirmation.setCustomValidity('As senhas não coincidem.');
+      confirmation.reportValidity();
+      confirmation.addEventListener('input', () => confirmation.setCustomValidity(''), { once: true });
+      return;
+    }
+
+    if (signupFeedback) {
+      signupFeedback.textContent =
+        'Formulário preenchido! O cadastro real será ativado em uma próxima versão.';
+    }
+  });
+})();

@@ -922,3 +922,309 @@ body{font-size:calc(16px * var(--stx-font-scale,1))}
   .stx-login-box{padding:22px 18px}
   .stx-login-link{margin-left:auto}
 }
+body {
+  --stx-genre-accent: #554477;
+  --accent: var(--stx-genre-accent);
+}
+body.stx-genre-rock { --stx-genre-accent: #c62828; }
+body.stx-genre-mpb  { --stx-genre-accent: #23834b; }
+body.stx-genre-jazz { --stx-genre-accent: #2467b2; }
+
+/* Reaplica a cor nos elementos que usam cores fixas no CSS inicial. */
+.site-header .brand-mark,
+.hero .button-primary,
+.header-cta,
+.button,
+.text-link,
+.eyebrow,
+.hero h1 span,
+.section-heading h2 span,
+.about-section h2 span,
+.note-icon,
+.hero-note i,
+.main-nav a:hover,
+.main-nav .active,
+.stx-login-link,
+.stx-login-submit,
+.stx-accessibility-toggle,
+.stx-section-heading h2 span,
+.stx-carousel-dots button {
+  border-color: var(--stx-genre-accent);
+}
+.site-header .brand-mark,
+.hero .button-primary,
+.stx-login-submit,
+.stx-accessibility-toggle {
+  background-color: var(--stx-genre-accent);
+}
+.header-cta,
+.button:not(.button-primary),
+.text-link,
+.eyebrow,
+.hero h1 span,
+.section-heading h2 span,
+.about-section h2 span,
+.note-icon,
+.hero-note i,
+.main-nav a:hover,
+.main-nav .active,
+.stx-login-link,
+.stx-section-heading h2 span {
+  color: var(--stx-genre-accent);
+}
+.stx-carousel-dots button.is-active {
+  background: var(--stx-genre-accent);
+}
+
+/* Mantém a cor de gênero mesmo quando o tema claro/escuro estiver ativo. */
+body.stx-light-mode, body.stx-dark-mode {
+  --accent: var(--stx-genre-accent);
+}
+body.stx-light-mode .eyebrow,
+body.stx-dark-mode .eyebrow,
+body.stx-light-mode .hero h1 span,
+body.stx-dark-mode .hero h1 span,
+body.stx-light-mode .section-heading h2 span,
+body.stx-dark-mode .section-heading h2 span,
+body.stx-light-mode .about-section h2 span,
+body.stx-dark-mode .about-section h2 span {
+  color: var(--stx-genre-accent);
+}
+
+/* Botões de gênero maiores, mas ainda com acabamento simples. */
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.filter-button {
+  min-height: 46px;
+  padding: 12px 19px;
+  font-size: 15px;
+  border: 1px solid var(--stx-genre-accent, #554477);
+}
+.filter-button.selected {
+  background: var(--stx-genre-accent, #554477);
+  border-color: var(--stx-genre-accent, #554477);
+  color: #fff;
+}
+body.stx-dark-mode .filter-button.selected {
+  background: var(--stx-genre-accent);
+  border-color: var(--stx-genre-accent);
+  color: #fff;
+}
+
+/* Mapa esquemático: propositalmente simples, sem mapa ou endereço real. */
+.stx-map-section {
+  padding: 48px 10%;
+  background: var(--background, #f2f2f2);
+  color: var(--text, #222);
+  border-top: 1px solid var(--border, #ccc);
+}
+.stx-map-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.stx-map-heading h2 { margin: 8px 0; font-size: 30px; }
+.stx-map-heading h2 span { color: var(--stx-genre-accent); }
+.stx-map-heading p { margin: 0; color: var(--muted, #666); font-size: 13px; }
+.stx-map-label {
+  padding: 6px 9px;
+  border: 1px solid var(--stx-genre-accent);
+  color: var(--stx-genre-accent);
+  font-size: 10px;
+  white-space: nowrap;
+}
+.stx-map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(210px, .8fr);
+  gap: 16px;
+}
+.stx-schematic-map {
+  min-height: 340px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border, #aaa);
+  background-color: #e8e5dc;
+  background-image: linear-gradient(rgba(90,90,90,.08) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(90,90,90,.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.stx-map-block {
+  position: absolute;
+  background: #d6d1c5;
+  border: 1px solid #b8b1a3;
+}
+.stx-block-a { left: 5%; top: 9%; width: 22%; height: 22%; }
+.stx-block-b { right: 7%; top: 8%; width: 21%; height: 24%; }
+.stx-block-c { left: 8%; bottom: 8%; width: 22%; height: 23%; }
+.stx-map-park {
+  position: absolute;
+  right: 8%; bottom: 7%;
+  width: 24%; height: 24%;
+  display: grid; place-items: center;
+  background: #c5d4b8;
+  border: 1px solid #9caf8e;
+  color: #4c6942;
+  font-size: 9px;
+}
+.stx-map-road {
+  position: absolute;
+  background: #faf8f0;
+  border: 1px solid #d0cabc;
+}
+.stx-road-horizontal { left: 0; top: 47%; width: 100%; height: 34px; }
+.stx-road-vertical { left: 48%; top: 0; width: 34px; height: 100%; }
+.stx-road-diagonal {
+  left: 4%; top: 37%; width: 110%; height: 22px;
+  transform: rotate(-22deg);
+}
+.stx-map-street {
+  position: absolute;
+  z-index: 1;
+  color: #777164;
+  font-size: 9px;
+  letter-spacing: .3px;
+}
+.stx-street-one { left: 5%; top: 50%; }
+.stx-street-two { left: 50%; top: 5%; writing-mode: vertical-rl; }
+.stx-map-marker {
+  position: absolute;
+  z-index: 2;
+  left: var(--x); top: var(--y);
+  width: 31px; height: 31px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--stx-genre-accent);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px #555;
+}
+.stx-map-marker.is-active {
+  width: 37px; height: 37px;
+  outline: 3px solid var(--stx-genre-accent);
+  outline-offset: 2px;
+}
+.stx-map-marker:focus-visible { outline: 3px solid #111; outline-offset: 4px; }
+.stx-map-compass {
+  position: absolute; right: 10px; top: 8px;
+  color: #555; font-size: 11px; font-weight: bold;
+}
+.stx-map-info {
+  padding: 17px;
+  border: 1px solid var(--border, #aaa);
+  background: var(--surface, #fff);
+}
+.stx-map-info h3 { margin: 8px 0; font-size: 21px; }
+.stx-map-info > p { color: var(--muted, #666); font-size: 13px; line-height: 1.5; }
+.stx-map-legend {
+  display: grid; gap: 8px;
+  margin-top: 20px; padding-top: 12px;
+  border-top: 1px solid var(--border, #ccc);
+  color: var(--muted, #666); font-size: 11px;
+}
+.stx-map-legend i {
+  display: inline-block; width: 9px; height: 9px;
+  margin-right: 5px; border-radius: 50%;
+  background: var(--stx-genre-accent);
+}
+.stx-map-legend b { color: var(--stx-genre-accent); }
+.stx-map-info .stx-map-disclaimer {
+  margin-top: 20px; font-size: 10px;
+}
+body.stx-dark-mode .stx-map-info {
+  background: var(--surface); color: var(--text); border-color: var(--border);
+}
+body.stx-dark-mode .stx-map-section { background: var(--background); color: var(--text); }
+body.stx-high-contrast .stx-map-section,
+body.stx-high-contrast .stx-map-info,
+body.stx-high-contrast .stx-schematic-map {
+  background: #000; color: #fff; border: 2px solid #fff;
+}
+body.stx-high-contrast .stx-map-heading h2 span,
+body.stx-high-contrast .stx-map-label { color: #ffeb3b; border-color: #ffeb3b; }
+body.stx-high-contrast .stx-map-marker { background: #ffeb3b; color: #000; }
+
+@media (max-width: 700px) {
+  .stx-map-section { padding: 35px 7%; }
+  .stx-map-heading { flex-direction: column; }
+  .stx-map-layout { grid-template-columns: 1fr; }
+  .stx-schematic-map { min-height: 290px; }
+  .filter-button { min-height: 48px; padding: 12px 15px; }
+}
+/* Link abaixo do formulário de login */
+.stx-signup-prompt,
+.stx-signup-back {
+  margin: 12px 0 0;
+  text-align: center;
+  color: var(--muted, #666);
+  font-size: 12px;
+}
+.stx-signup-prompt a,
+.stx-signup-back a {
+  color: var(--accent, #554477);
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.stx-signup-prompt a:hover,
+.stx-signup-back a:hover {
+  opacity: .75;
+}
+
+/* Formulário de cadastro: reaproveita o painel visual do login */
+#stx-signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#stx-signup-form > label {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: bold;
+}
+#stx-signup-form input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 9px;
+  border: 1px solid var(--border, #aaa);
+  background: var(--background, #f2f2f2);
+  color: var(--text, #222);
+  font: inherit;
+}
+#stx-signup-form input:focus {
+  outline: 2px solid var(--accent, #554477);
+  outline-offset: 1px;
+}
+#stx-signup-screen .stx-login-box {
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+body.stx-dark-mode #stx-signup-screen .stx-login-box {
+  background: #222;
+  color: #f5f5f5;
+}
+body.stx-dark-mode #stx-signup-form input {
+  background: #171717;
+  color: #f5f5f5;
+  border-color: #666;
+}
+body.stx-high-contrast #stx-signup-screen .stx-login-box {
+  background: #000;
+  color: #fff;
+  border: 2px solid #fff;
+}
+body.stx-high-contrast #stx-signup-form input {
+  background: #000;
+  color: #fff;
+  border: 2px solid #fff;
+}
+@media (max-width: 480px) {
+  #stx-signup-screen { padding: 12px 8px; }
+  #stx-signup-screen .stx-login-box { padding: 22px 18px; }
+}
