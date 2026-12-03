@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+<!DOCTYPE html>  
+<html lang="pt-BR">   <!-- https://www.dafont.com/pt/anallop.font    fonte da próxima logo-->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,9 +39,66 @@
       <button type="submit" class="stx-login-submit">Entrar</button>
       <p class="stx-login-feedback" id="stx-login-feedback" role="status" aria-live="polite"></p>
     </form>
+    <p class="stx-signup-prompt">
+     Ainda não tem uma conta?
+     <a href="#cadastro" id="stx-open-signup">Cadastrar-se</a>
+   </p>
     <p class="stx-demo-note">Protótipo demonstrativo: nenhum dado de acesso é enviado ou validado em servidor.</p>
   </div>
 </section>
+
+<section class="stx-login-screen" id="stx-signup-screen"
+  aria-labelledby="stx-signup-title" aria-hidden="true" hidden>
+  <div class="stx-login-box">
+    <button type="button" class="stx-login-close" id="stx-close-signup"
+      aria-label="Fechar cadastro">×</button>
+
+    <a class="brand stx-login-brand" href="#inicio">
+      <span class="brand-mark">S<span>♪</span></span>
+      <span>sound<span class="brand-light">tracker</span></span>
+    </a>
+
+    <div class="eyebrow">FAÇA PARTE DA CENA</div>
+    <h2 id="stx-signup-title">Crie sua conta.</h2>
+    <p class="stx-login-description">
+      Cadastre-se para acompanhar seus artistas e descobrir novos shows.
+    </p>
+
+    <form id="stx-signup-form">
+      <label for="stx-signup-name">Nome</label>
+      <input type="text" id="stx-signup-name" name="name"
+        placeholder="Como podemos chamar você?" autocomplete="name" required>
+
+      <label for="stx-signup-email">E-mail</label>
+      <input type="email" id="stx-signup-email" name="email"
+        placeholder="seuemail@exemplo.com" autocomplete="email" required>
+
+      <label for="stx-signup-password">Senha</label>
+      <input type="password" id="stx-signup-password" name="password"
+        placeholder="Crie uma senha (mínimo 6 caracteres)"
+        minlength="6" autocomplete="new-password" required>
+
+      <label for="stx-signup-confirm">Confirmar senha</label>
+      <input type="password" id="stx-signup-confirm" name="confirm"
+        placeholder="Digite a senha novamente"
+        minlength="6" autocomplete="new-password" required>
+
+      <button type="submit" class="stx-login-submit">Criar conta</button>
+      <p class="stx-login-feedback" id="stx-signup-feedback"
+        role="status" aria-live="polite"></p>
+    </form>
+
+    <p class="stx-signup-back">
+      Já tem uma conta?
+      <a href="#login" id="stx-back-to-login">Entrar</a>
+    </p>
+    <p class="stx-demo-note">
+      Protótipo demonstrativo: os dados não são enviados nem armazenados.
+      O cadastro real será implementado futuramente.
+    </p>
+  </div>
+</section>
+
 
 <body>
   <header class="site-header">
@@ -172,6 +229,55 @@
       <div class="catalog-foot"><span>ARTISTAS FICTÍCIOS · CONTEÚDO DEMONSTRATIVO</span><span>MAIS DESCOBERTAS EM BREVE <b>↗</b></span></div>
     </section>
 
+    <section class="stx-map-section" id="locais">
+  <div class="stx-map-heading">
+    <div>
+      <div class="eyebrow">CENA MUSICAL / MAPA EXPERIMENTAL</div>
+      <h2>Onde o som <span>acontece.</span></h2>
+      <p>Espaços fictícios para demonstrar como os locais de shows poderão aparecer.</p>
+    </div>
+    <span class="stx-map-label">MAPA PROVISÓRIO</span>
+  </div>
+
+  <div class="stx-map-layout">
+    <div class="stx-schematic-map" role="group" aria-label="Mapa ilustrativo com cinco casas de show fictícias">
+      <div class="stx-map-block stx-block-a"></div>
+      <div class="stx-map-block stx-block-b"></div>
+      <div class="stx-map-block stx-block-c"></div>
+      <div class="stx-map-park"><span>ÁREA VERDE</span></div>
+      <div class="stx-map-road stx-road-horizontal"></div>
+      <div class="stx-map-road stx-road-vertical"></div>
+      <div class="stx-map-road stx-road-diagonal"></div>
+      <span class="stx-map-street stx-street-one">Rua do Som</span>
+      <span class="stx-map-street stx-street-two">Av. das Artes</span>
+
+      <button class="stx-map-marker is-active" type="button" style="--x:22%;--y:30%"
+        data-place="Porão 77" data-detail="Casa fictícia de Rock e Metal">1</button>
+      <button class="stx-map-marker" type="button" style="--x:66%;--y:23%"
+        data-place="Casa Ipê" data-detail="Espaço fictício dedicado à MPB">2</button>
+      <button class="stx-map-marker" type="button" style="--x:77%;--y:68%"
+        data-place="Blue Note de Bairro" data-detail="Bar fictício com noites de Jazz">3</button>
+      <button class="stx-map-marker" type="button" style="--x:39%;--y:75%"
+        data-place="Garagem 12" data-detail="Palco fictício para bandas independentes">4</button>
+      <button class="stx-map-marker" type="button" style="--x:48%;--y:43%"
+        data-place="Quintal Elétrico" data-detail="Bar fictício com programação variada">5</button>
+      <span class="stx-map-compass" aria-hidden="true">N ↑</span>
+    </div>
+
+    <aside class="stx-map-info" aria-live="polite">
+      <div class="eyebrow">LOCAL SELECIONADO</div>
+      <h3 id="stx-map-place">Porão 77</h3>
+      <p id="stx-map-detail">Casa fictícia de Rock e Metal</p>
+      <div class="stx-map-legend">
+        <span><i></i> Casa de show / bar</span>
+        <span><b>1–5</b> Marcadores demonstrativos</span>
+      </div>
+      <p class="stx-map-disclaimer">Este desenho não representa uma cidade real. Posições e estabelecimentos são inventados e servem apenas para testar a interface.</p>
+    </aside>
+  </div>
+</section>
+
+    
     <section class="about-section" id="sobre">
       <div class="about-icon">♫</div>
       <div><div class="eyebrow">O QUE É O SOUNTRACKER?</div><h2>A cena não para.<br><span>Acompanhe o movimento.</span></h2></div>
